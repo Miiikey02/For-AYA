@@ -224,13 +224,8 @@ const cnt=document.getElementById('count');
 const tick=()=>{
   const now=new Date();
   const days=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-met)/864e5);
-  let yr=now.getFullYear();let bday=new Date(yr,11,5);
   const isToday=now.getMonth()===11&&now.getDate()===5;
-  if(!isToday&&now>bday)bday=new Date(yr+1,11,5);
-  let next;
-  if(isToday){next=`<div><b>Today</b><span>is your birthday, and our anniversary</span></div>`}
-  else{const ms=bday-now,d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sec=Math.floor(ms/1e3)%60;
-    next=`<div><b>${d?d+'d ':''}${pad(h)}:${pad(m)}:${pad(sec)}</b><span>until your birthday</span></div>`}
+  const next=isToday?`<div><b>Today</b><span>is your birthday, and our anniversary</span></div>`:'';
   cnt.innerHTML=`<div><b>${days}</b><span>days since we met</span></div>${next}`;
 };
 tick();setInterval(tick,1000);
