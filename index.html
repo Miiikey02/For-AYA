@@ -72,8 +72,8 @@ h2{font-size:clamp(30px,4.4vw,46px)}
 .ghead{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between}
 .ghead p{margin:8px 0 0;color:var(--soft);max-width:52ch}
 .gbtns{display:flex;gap:10px;flex-wrap:wrap}
-.pill{font:inherit;font-size:17px;min-height:44px;padding:8px 20px;border-radius:999px;border:1px solid var(--m3);background:transparent;color:var(--ink);cursor:pointer}
-.pill.solid{background:var(--m4);border-color:var(--m4);color:#fff}
+.pill{font:inherit;font-size:17px;min-height:44px;padding:8px 20px;border-radius:999px;border:1px solid light-dark(var(--m3),#5d8a78);background:transparent;color:var(--ink);cursor:pointer}
+.pill.solid{background:light-dark(#215545,#3f7a64);border-color:light-dark(#215545,#3f7a64);color:#fff}
 .pill:hover{filter:brightness(1.08)}.pill:focus-visible,.frame:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
 .strip{display:flex;gap:clamp(14px,2.4vw,26px);overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 4px 22px;margin-top:10px}
 .frame{flex:0 0 clamp(220px,28vw,300px);scroll-snap-align:start;background:light-dark(#fff,#1a2e27);padding:12px 12px 6px;border-radius:4px;
@@ -82,6 +82,18 @@ h2{font-size:clamp(30px,4.4vw,46px)}
 .frame img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px;cursor:zoom-in;background:var(--m1)}
 .frame figcaption{font-style:italic;font-size:18px;line-height:1.35;padding:10px 4px 8px;min-height:2.2em;outline:none}
 .frame figcaption[contenteditable]:focus{background:light-dark(#eef4ef,#22382f)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+label.pill{display:inline-flex;align-items:center}
+#file:focus-visible+.gbtns label.solid{outline:2px solid var(--sun);outline-offset:3px}
+.empty{flex:0 0 clamp(220px,28vw,300px);aspect-ratio:4/5.4;border:1.5px dashed light-dark(var(--m2),#4f7a6a);border-radius:4px;display:grid;place-items:center;text-align:center;padding:20px;color:var(--soft);cursor:pointer;font-size:18px;scroll-snap-align:start}
+.empty:hover{border-color:var(--m3);color:var(--ink)}
+.empty svg{width:72px;margin:0 auto 12px;display:block}
+.del{position:absolute;top:18px;right:18px;width:36px;height:36px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:20px;line-height:1;cursor:pointer;opacity:0;transition:opacity .2s}
+.frame:hover .del,.del:focus-visible{opacity:1}
+@media(hover:none){.del{opacity:1}}
+.drop{outline:2px dashed var(--sun);outline-offset:8px;border-radius:8px}
+.gnote{font-size:15px;color:var(--soft);margin:0;min-height:1.6em}
+.gnote.warn{color:#c9503c}
 dialog{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh}
 dialog::backdrop{background:#071410e6}
 dialog img{display:block;max-width:94vw;max-height:84vh;border-radius:3px}
@@ -188,19 +200,22 @@ footer{text-align:center;padding:26px;color:var(--soft);font-size:14px}
   </article>
 </section>
 
-<section class="band" id="moments" hidden>
+<section class="band" id="moments">
   <div class="wrap">
     <div class="ghead">
       <div>
         <h2>Scenes along the way</h2>
-        <p>Every place we've stood together. Tap a photo to see it large.</p>
+        <p>Every place we've stood together. Add our photos, tap one to see it large, tap a caption to rewrite it.</p>
       </div>
+      <input type="file" id="file" class="vh" accept="image/*" multiple>
       <div class="gbtns">
         <button class="pill" id="prev" type="button" aria-label="Previous photo">←</button>
         <button class="pill" id="next" type="button" aria-label="Next photo">→</button>
+        <label class="pill solid" for="file">Add photos</label>
       </div>
     </div>
     <div class="strip" id="strip" tabindex="0" aria-label="Photo gallery"></div>
+    <p class="gnote" id="gnote" aria-live="polite"></p>
   </div>
 </section>
 <dialog id="lb"><button type="button" id="lbClose" aria-label="Close">×</button><img id="lbImg" alt=""><p id="lbCap"></p></dialog>
@@ -287,25 +302,82 @@ document.querySelectorAll('.paper p.l,.reveal,.yr').forEach(p=>io.observe(p));
 const PHOTOS=[
   // {src:'photos/first-day.jpg', caption:'5 December 2024, the day we met'},
 ];
-const strip=document.getElementById('strip');
+const strip=document.getElementById('strip'),fileIn=document.getElementById('file'),gnote=document.getElementById('gnote');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-if(PHOTOS.length){
-  document.getElementById('moments').hidden=false;
-  const rot=i=>['-1.6deg','1.2deg','-.6deg','1.8deg','-1.2deg'][i%5];
-  strip.innerHTML=PHOTOS.map((p,i)=>`<figure class="frame" style="--r:${rot(i)}">
+const note=(t,warn)=>{gnote.textContent=t;gnote.classList.toggle('warn',!!warn)};
+// storage: photos are shrunk to JPEG text (data URL), which every phone browser can store; never throws
+let db=null,local=[],saved=true;
+const openDB=()=>new Promise(res=>{try{const r=indexedDB.open('aya-moments',2);
+  r.onupgradeneeded=()=>{const d=r.result;if(d.objectStoreNames.contains('p'))d.deleteObjectStore('p');d.createObjectStore('p',{keyPath:'id'})};
+  r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(e){res(null)}});
+const tx=(mode,fn)=>new Promise(res=>{if(!db)return res(false);
+  try{const t=db.transaction('p',mode),r=fn(t.objectStore('p'));t.oncomplete=()=>res(r&&'result' in r?r.result:true);t.onerror=t.onabort=()=>res(false)}catch(e){res(false)}});
+const lsKey='aya-moments';
+const lsSave=()=>{try{localStorage.setItem(lsKey,JSON.stringify(local));return true}catch(e){return false}};
+const persist=async rec=>{const ok=db?await tx('readwrite',st=>st.put(rec)):false;return ok||lsSave()};
+const unpersist=async id=>{if(db)await tx('readwrite',st=>st.delete(id));lsSave()};
+const loadAll=async()=>{
+  let got=db?await tx('readonly',st=>st.getAll()):false;
+  if(!Array.isArray(got)||!got.length){try{got=JSON.parse(localStorage.getItem(lsKey)||'[]')}catch(e){got=[]}}
+  local=Array.isArray(got)?got.sort((a,b)=>a.t-b.t):[]};
+// shrink any picture the browser can decode to a JPEG of at most 1600px
+const shrink=file=>new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{try{const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
+    c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.85))}catch(e){URL.revokeObjectURL(u);rej(e)}};
+  im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('decode'))};im.src=u});
+const rot=i=>['-1.6deg','1.2deg','-.6deg','1.8deg','-1.2deg'][i%5];
+const render=()=>{
+  const items=[...PHOTOS.map(p=>({...p,repo:true})),...local];
+  strip.innerHTML=items.map((p,i)=>`<figure class="frame" style="--r:${rot(i)}">
     <img src="${esc(p.src)}" alt="${esc(p.caption||'Our photo')}" loading="lazy" tabindex="0">
-    <figcaption>${esc(p.caption||'')}</figcaption></figure>`).join('');
-}
-const lb=document.getElementById('lb');
-const openLb=img=>{document.getElementById('lbImg').src=img.src;document.getElementById('lbCap').textContent=img.closest('figure').querySelector('figcaption').textContent;lb.showModal()};
-strip.addEventListener('click',e=>{const img=e.target.closest('img');if(img)openLb(img)});
-strip.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='IMG')openLb(e.target);
+    <figcaption ${p.repo?'':`contenteditable="true" data-id="${esc(p.id)}"`}>${esc(p.caption||'')}</figcaption>
+    ${p.repo?'':`<button class="del" type="button" data-del="${esc(p.id)}" aria-label="Remove photo">×</button>`}</figure>`).join('')+
+    `<label class="empty" for="file"><span><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M2 46 L22 16 L32 30 L42 12 L62 46Z" fill="var(--m2)"/><circle cx="50" cy="8" r="5" fill="var(--sun)"/></svg>${items.length?'Add another moment':'Add our first photo'}</span></label>`;
+};
+const addFiles=async files=>{
+  files=[...files];if(!files.length)return;
+  note(`Adding ${files.length} photo${files.length>1?'s':''}…`);
+  let added=0,bad=0,unsaved=0;
+  for(const f of files){
+    try{const src=await shrink(f);
+      const rec={id:'p'+Date.now()+Math.random().toString(36).slice(2,7),t:Date.now(),src,caption:(f.name||'').replace(/\.[^.]+$/,'').replace(/[-_]/g,' ').replace(/^(IMG|DSC|PXL|image)\s?\d*/i,'').trim()};
+      local.push(rec);render();added++;
+      if(!await persist(rec))unsaved++;
+    }catch(e){bad++}
+  }
+  strip.scrollTo({left:strip.scrollWidth,behavior:'smooth'});
+  if(bad&&!added)note('That photo format can’t be opened in this browser. Try a JPG or PNG, or a screenshot of the photo.',true);
+  else if(unsaved)note(`Added ${added}. This browser won’t keep them after you close the page — open the link in Safari or Chrome to keep them.`,true);
+  else note(`Added ${added} photo${added>1?'s':''}${bad?`, ${bad} couldn’t be opened`:''}. Saved on this device.`,!!bad);
+};
+fileIn.addEventListener('change',()=>{const fs=[...fileIn.files];fileIn.value='';addFiles(fs)});
+strip.addEventListener('click',e=>{
+  const d=e.target.closest('[data-del]');
+  if(d){local=local.filter(p=>p.id!==d.dataset.del);unpersist(d.dataset.del);render();note('Photo removed.');return}
+  const img=e.target.closest('img');if(img)openLb(img);
+});
+let capT=0;
+const saveCap=c=>{const rec=local.find(p=>p.id===c.dataset.id);if(!rec)return;rec.caption=c.textContent.trim();persist(rec)};
+strip.addEventListener('input',e=>{const c=e.target.closest('figcaption[data-id]');if(!c)return;clearTimeout(capT);capT=setTimeout(()=>saveCap(c),400)});
+strip.addEventListener('focusout',e=>{const c=e.target.closest('figcaption[data-id]');if(c){clearTimeout(capT);saveCap(c)}});
+strip.addEventListener('keydown',e=>{
+  if(e.target.matches('figcaption')&&e.key==='Enter'){e.preventDefault();e.target.blur();return}
+  if(e.key==='Enter'&&e.target.tagName==='IMG')openLb(e.target);
   if(e.key==='ArrowRight'&&e.target===strip)step(1);if(e.key==='ArrowLeft'&&e.target===strip)step(-1)});
-const step=dir=>{const f=strip.querySelector('.frame');const w=f?f.getBoundingClientRect().width+24:300;strip.scrollBy({left:dir*w,behavior:'smooth'})};
+['dragover','dragenter'].forEach(ev=>strip.addEventListener(ev,e=>{e.preventDefault();strip.classList.add('drop')}));
+['dragleave','drop'].forEach(ev=>strip.addEventListener(ev,()=>strip.classList.remove('drop')));
+strip.addEventListener('drop',e=>{e.preventDefault();addFiles(e.dataTransfer.files)});
+const step=dir=>{const f=strip.querySelector('.frame,.empty');const w=f?f.getBoundingClientRect().width+24:300;strip.scrollBy({left:dir*w,behavior:'smooth'})};
 document.getElementById('prev').addEventListener('click',()=>step(-1));
 document.getElementById('next').addEventListener('click',()=>step(1));
+const lb=document.getElementById('lb');
+const openLb=img=>{document.getElementById('lbImg').src=img.src;document.getElementById('lbCap').textContent=img.closest('figure').querySelector('figcaption').textContent;
+  try{lb.showModal()}catch(e){lb.setAttribute('open','')}};
 document.getElementById('lbClose').addEventListener('click',()=>lb.close());
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+render();
+openDB().then(async d=>{db=d;await loadAll();render()});
 
 // ---------- confetti ----------
 const fx=document.getElementById('fx'),cx=fx.getContext('2d');
