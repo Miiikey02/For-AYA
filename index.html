@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For AYA · 12.05</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, quiet, a love letter — few hues, air, fine detail.
+   IDEA: a landscape scroll; she is the green mountain among all living things.
+   PICTURE: layered green mountains under a dawn sun / dusk moon, mist drifting; tap the sky to turn dawn into dusk.
+   COLOUR and TYPE: mountain green dominant, mist white support, peach sunrise accent; Cormorant Garamond.
+   LAYOUT: full-bleed mountain hero, then the date that is twice hers, the letter on mist, the years as peaks, a closing band in deep green. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f3f6f1,#0d1a16);--ink:light-dark(#17302a,#e4ece6);--soft:light-dark(#4f6a61,#9fb5ab);
+  --m1:light-dark(#b9d1c2,#2c4a40);--m2:light-dark(#86ad99,#21392f);--m3:light-dark(#4f8470,#172c24);--m4:light-dark(#215545,#0f211b);
+  --deep:#16392f;--sun:#f4a28a;--line:light-dark(#d5e1d8,#243a32)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
+.band{padding:clamp(40px,7vw,96px) max(6vw,18px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2{font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.4vw,46px)}
+
+/* hero */
+.hero{position:relative;min-height:min(100svh,880px);display:grid;align-content:start;overflow:hidden;cursor:pointer;
+  background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 62%,var(--bg) 100%);transition:background 1.2s}
+.hero{--sky1:light-dark(#fbe3d6,#0b1a2a);--sky2:light-dark(#eef3ec,#1c3340)}
+.hero.dusk{--sky1:#1a2240;--sky2:#5b5a7a}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .copy{position:relative;z-index:2;padding:clamp(56px,11vh,120px) max(6vw,18px) 0;text-align:center}
+.eyebrow{font-size:17px;color:var(--soft);font-style:italic;margin:0 0 10px}
+.hero.dusk .eyebrow,.hero.dusk h1,.hero.dusk .sub{color:#f1ece6}
+.hero h1{font-size:clamp(46px,9vw,104px);letter-spacing:.01em}
+.hero h1 span{display:block;font-size:.34em;font-weight:400;font-style:italic;margin-top:14px;letter-spacing:.04em}
+.sub{margin:18px auto 0;max-width:34ch;color:var(--soft);font-size:18px}
+.hint{position:absolute;z-index:2;bottom:18px;left:0;right:0;text-align:center;font-size:14px;color:#e8efe9;opacity:.85}
+#sun{transition:transform 1.4s cubic-bezier(.5,0,.2,1),fill 1.2s}
+.dusk #sun{transform:translateY(150px);fill:#f7e9c7}
+#mist ellipse{animation:drift 26s ease-in-out infinite alternate}
+#mist ellipse:nth-child(2){animation-duration:34s;animation-direction:alternate-reverse}
+@keyframes drift{to{transform:translateX(90px)}}
+.star{opacity:0;transition:opacity 1.6s}.dusk .star{opacity:.9}
+
+/* date */
+.date{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,5vw,64px);align-items:center}
+.big{font-size:clamp(60px,11vw,128px);line-height:1;font-weight:600;color:var(--m4)}
+:root[data-theme=dark] .big{color:#b9d6c6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:#b9d6c6}}
+.big small{display:block;font-size:18px;font-weight:400;color:var(--soft);font-style:italic;margin-top:10px}
+.date p{margin:14px 0 0;max-width:58ch}
+.count{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.count b{display:block;font-size:clamp(34px,5vw,48px);line-height:1.1;font-variant-numeric:tabular-nums}
+.count span{font-size:15px;color:var(--soft)}
+
+/* letter */
+.letterband{background:linear-gradient(180deg,var(--bg),light-dark(#e6efe8,#12241e) 30%,light-dark(#e6efe8,#12241e) 70%,var(--bg))}
+.paper{max-width:680px;margin:0 auto;position:relative}
+.paper .zh-q{font-size:clamp(26px,3.4vw,34px);text-align:center;font-style:italic;line-height:1.3;color:var(--m4);margin:0 0 6px}
+:root[data-theme=dark] .paper .zh-q{color:#b9d6c6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .paper .zh-q{color:#b9d6c6}}
+.paper .en-q{text-align:center;font-style:italic;color:var(--soft);margin:0 0 40px}
+.paper p.l{font-size:clamp(18px,2vw,21px);line-height:1.85;margin:0 0 1.2em;opacity:0;transform:translateY(14px);transition:opacity 1s,transform 1s}
+.paper p.l.in{opacity:1;transform:none}
+.paper .salute{font-size:24px;font-style:italic}
+.sign{text-align:right;font-style:italic;font-size:22px;margin-top:28px}
+.seal{display:block;margin:34px auto 0;width:58px;height:58px}
+
+/* gallery */
+.ghead{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between}
+.ghead p{margin:8px 0 0;color:var(--soft);max-width:52ch}
+.gbtns{display:flex;gap:10px;flex-wrap:wrap}
+.pill{font:inherit;font-size:17px;min-height:44px;padding:8px 20px;border-radius:999px;border:1px solid var(--m3);background:transparent;color:var(--ink);cursor:pointer}
+.pill.solid{background:var(--m4);border-color:var(--m4);color:#fff}
+.pill:hover{filter:brightness(1.08)}.pill:focus-visible,.frame:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+.strip{display:flex;gap:clamp(14px,2.4vw,26px);overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 4px 22px;margin-top:10px}
+.frame{flex:0 0 clamp(220px,28vw,300px);scroll-snap-align:start;background:light-dark(#fff,#1a2e27);padding:12px 12px 6px;border-radius:4px;
+  box-shadow:0 10px 28px -12px #0b2a2055;transform:rotate(var(--r,0deg));transition:transform .4s;position:relative;margin:0}
+.frame:hover{transform:rotate(0) translateY(-4px)}
+.frame img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px;cursor:zoom-in;background:var(--m1)}
+.frame figcaption{font-style:italic;font-size:18px;line-height:1.35;padding:10px 4px 8px;min-height:2.2em;outline:none}
+.frame figcaption[contenteditable]:focus{background:light-dark(#eef4ef,#22382f)}
+.del{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:50%;border:0;background:#0009;color:#fff;font-size:18px;cursor:pointer;opacity:0;transition:opacity .2s}
+.frame:hover .del,.del:focus-visible{opacity:1}
+@media(hover:none){.del{opacity:1}}
+.empty{flex:0 0 clamp(220px,28vw,300px);aspect-ratio:4/5.6;border:1.5px dashed var(--m2);border-radius:4px;display:grid;place-items:center;text-align:center;padding:20px;color:var(--soft);cursor:pointer;font:inherit;font-size:18px;background:transparent}
+.empty svg{width:64px;margin:0 auto 10px;display:block}
+.drop{outline:2px dashed var(--sun);outline-offset:8px;border-radius:8px}
+.gnote{font-size:14px;color:var(--soft);margin:0}
+dialog{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh}
+dialog::backdrop{background:#071410e6}
+dialog img{display:block;max-width:94vw;max-height:84vh;border-radius:3px}
+dialog p{color:#e9f1ec;text-align:center;font-style:italic;font-size:20px;margin:12px 0 0}
+dialog button{position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:22px;cursor:pointer}
+
+/* years */
+.years{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,32px);margin-top:36px;align-items:end}
+.yr{text-align:center}
+.yr svg{width:100%;height:auto;display:block}
+.yr h3{margin:12px 0 2px;font-size:24px;font-weight:600}
+.yr p{margin:0;color:var(--soft);font-size:16px;line-height:1.5}
+.yr.now h3{color:#d9765e}
+@media(max-width:600px){.years{grid-template-columns:1fr}.yr svg{max-width:260px;margin:0 auto}}
+
+/* close */
+.close{background:var(--deep);color:#e9f1ec;text-align:center}
+.close h2{font-size:clamp(34px,6vw,64px)}
+.close p{max-width:46ch;margin:18px auto 0;color:#bcd3c6;font-size:19px}
+.btn{margin-top:30px;font:inherit;font-size:18px;min-height:48px;padding:10px 26px;border-radius:999px;border:1px solid #9cc2ad;background:transparent;color:#fff;cursor:pointer}
+.btn:hover{background:#ffffff14}.btn:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+#wish{min-height:2em;margin-top:18px;font-style:italic;color:#f7d4c8;font-size:20px}
+footer{text-align:center;padding:26px;color:var(--soft);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.paper p.l{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="hero" role="button" tabindex="0" aria-label="Tap the sky to turn dawn into dusk">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--m1)"/><stop offset="1" stop-color="var(--m2)"/></linearGradient>
+      <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--m2)"/><stop offset="1" stop-color="var(--m3)"/></linearGradient>
+      <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--m3)"/><stop offset="1" stop-color="var(--m4)"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#fff3e6" stop-opacity=".9"/><stop offset="1" stop-color="#fff3e6" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g class="stars" fill="#fff"></g>
+    <circle cx="1060" cy="470" r="190" fill="url(#glow)" opacity=".55"/>
+    <circle id="sun" cx="1060" cy="470" r="62" fill="var(--sun)"/>
+    <path d="M0 610 C160 520 260 560 380 470 C470 400 560 470 660 430 C760 390 840 300 960 380 C1080 460 1180 410 1290 470 C1360 505 1410 500 1440 510 V900 H0Z" fill="url(#g1)"/>
+    <g id="mist" fill="#fff" opacity=".45"><ellipse cx="420" cy="600" rx="380" ry="26"/><ellipse cx="1100" cy="640" rx="420" ry="22"/></g>
+    <path d="M0 700 C120 640 220 600 330 620 C420 636 470 560 560 520 C640 486 700 520 760 560 C840 612 940 640 1060 600 C1170 564 1280 640 1440 620 V900 H0Z" fill="url(#g2)"/>
+    <!-- the green mountain: one peak taller than the rest, with a lit edge -->
+    <path d="M140 900 C330 820 470 700 590 560 C640 500 680 460 720 440 C760 460 800 500 850 560 C970 700 1110 820 1300 900Z" fill="url(#g3)"/>
+    <path d="M720 440 C760 460 800 500 850 560 C900 620 940 660 990 700 C900 660 820 600 760 520 C740 494 728 466 720 440Z" fill="#fff" opacity=".12"/>
+    <path d="M0 900 C200 820 330 830 470 860 C560 880 620 870 700 900Z M1440 900 C1260 830 1120 840 1000 870 C930 888 880 890 840 900Z" fill="var(--m4)"/>
+  </svg>
+  <div class="copy">
+    <p class="eyebrow">December 5 · 2024 — December 5 · 2026</p>
+    <h1>Happy Birthday, AYA<span>you alone are my green mountain</span></h1>
+    <p class="sub">The day the world gave you to it, and the day it gave you to me.</p>
+  </div>
+  <p class="hint">Tap the sky — from dawn to dusk, I want to watch them all with you.</p>
+</header>
+
+<section class="band">
+  <div class="wrap date">
+    <div class="big">12.05<small>the same date, twice</small></div>
+    <div>
+      <h2>On your birthday, I met you.</h2>
+      <p>On 5 December 2024, the day you were celebrating the beginning of your own story, you walked into mine. Of all the days in the year, I met you on the one that was already yours. So now this date holds two things: the day you came into the world, and the day you came into my world.</p>
+      <div class="count" id="count" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band letterband">
+  <article class="paper">
+    <p class="zh-q">Among all living things, you alone are my green mountain.</p>
+    <p class="en-q">A letter for your birthday</p>
+    <p class="l salute">Dear Miss AYA,</p>
+    <p class="l">This letter serves as our conversation. Reading it brings a smile to my face. Among all living beings and plants, you alone are the green mountain to me.</p>
+    <p class="l">In the past, I always felt that the hustle and bustle of everyday life was nothing more than an ordinary scene, and that passersby were all hurried travelers—their hearts unruffled, their eyes lacking luster. I thought this life would pass by in such monotony, watching the world’s plants wither and flourish, yet never encountering a landscape worth pausing for.</p>
+    <p class="l">That was until you appeared—like a towering green mountain crashing into my line of sight, falling into my world. You bring calm comfort, gentle radiance, and a brilliance all your own. All the world’s bustle and splendor, its romantic allure and tender affection, pale in comparison to even a fraction of your presence. It is you who have filled my mundane days with anticipation and given my solitude a source of support and warmth.</p>
+    <p class="l">Plants and trees are commonplace—they may be encountered but cannot be retained. Only the majestic green mountains offer comfort that takes root deep in my heart. From now on, year after year, I wish to remain by the side of these green mountains, sharing the changing scenes of dawn and dusk, quietly observing the passing of the seasons from morning to night, and pouring out all the tenderness and deep affection in my heart to you.</p>
+    <p class="l">May the years stretch on, and may the green mountains remain as they are. My feelings for you will always burn as fiercely as they did at the beginning, never fading.</p>
+    <p class="l sign">Yours, at the foot of the mountain</p>
+    <svg class="seal" viewBox="0 0 60 60" aria-hidden="true"><rect x="3" y="3" width="54" height="54" rx="6" fill="#c9503c"/><path d="M12 44 L24 26 L30 34 L37 22 L48 44Z" fill="#fbe9e3"/><circle cx="42" cy="17" r="4" fill="#fbe9e3"/></svg>
+  </article>
+</section>
+
+<section class="band" id="moments">
+  <div class="wrap">
+    <div class="ghead">
+      <div>
+        <h2>Scenes along the way</h2>
+        <p>Every place we've stood together. Tap a photo to see it large, tap a caption to rewrite it.</p>
+      </div>
+      <div class="gbtns">
+        <button class="pill" id="prev" type="button" aria-label="Previous photo">←</button>
+        <button class="pill" id="next" type="button" aria-label="Next photo">→</button>
+        <button class="pill solid" id="addBtn" type="button">Add photos</button>
+      </div>
+    </div>
+    <input type="file" id="file" accept="image/*" multiple hidden>
+    <div class="strip" id="strip" tabindex="0" aria-label="Photo gallery"></div>
+    <p class="gnote">You can also drop photos onto this row. Photos added here are kept in this browser only.</p>
+  </div>
+</section>
+<dialog id="lb"><button type="button" id="lbClose" aria-label="Close">×</button><img id="lbImg" alt=""><p id="lbCap"></p></dialog>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Year after year, by the mountain</h2>
+    <div class="years" id="years"></div>
+  </div>
+</section>
+
+<section class="band close">
+  <h2>Happy birthday, my green mountain.</h2>
+  <p>May the years stretch on, and may the mountain remain as it is. I'll be here for every dawn and every dusk.</p>
+  <button class="btn" id="wishBtn" type="button">Make a birthday wish</button>
+  <p id="wish" aria-live="polite"></p>
+</section>
+<footer>5 December 2024, where it began &nbsp;·&nbsp; year after year, may the mountain remain</footer>
+
+<script>
+{
+const hero=document.getElementById('hero');
+const toggle=()=>hero.classList.toggle('dusk');
+hero.addEventListener('click',toggle);
+hero.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
+// stars for dusk
+const st=hero.querySelector('.stars');let s='';
+for(let i=0;i<60;i++){const x=(i*233)%1440,y=(i*97)%380+20,r=(i%3)*.6+.6;s+=`<circle class="star" cx="${x}" cy="${y}" r="${r}"/>`}
+st.innerHTML=s;
+
+// counter from the first meeting, local time
+const met=new Date(2024,11,5);
+const pad=n=>String(n).padStart(2,'0');
+const cnt=document.getElementById('count');
+const tick=()=>{
+  const now=new Date();
+  const days=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-met)/864e5);
+  let yr=now.getFullYear();let bday=new Date(yr,11,5);
+  const isToday=now.getMonth()===11&&now.getDate()===5;
+  if(!isToday&&now>bday)bday=new Date(yr+1,11,5);
+  let next;
+  if(isToday){next=`<div><b>Today</b><span>is your birthday, and our anniversary</span></div>`}
+  else{const ms=bday-now,d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sec=Math.floor(ms/1e3)%60;
+    next=`<div><b>${d?d+'d ':''}${pad(h)}:${pad(m)}:${pad(sec)}</b><span>until your birthday</span></div>`}
+  cnt.innerHTML=`<div><b>${days}</b><span>days since we met</span></div>${next}`;
+};
+tick();setInterval(tick,1000);
+
+// years as peaks
+const now=new Date();
+const yrs=[
+  {y:2024,t:'We met',d:'5 December 2024 — your birthday, and the first time I saw the mountain.',h:.55},
+  {y:2025,t:'One year',d:'A year of dawns and dusks beside you, and a second birthday together.',h:.75},
+  {y:2026,t:'Two years',d:'Today. Your birthday, our second anniversary, and many more to climb.',h:1}
+];
+document.getElementById('years').innerHTML=yrs.map((o,i)=>{
+  const top=150-110*o.h,cur=o.y===now.getFullYear();
+  return `<div class="yr${cur?' now':''}"><svg viewBox="0 0 200 160" aria-hidden="true">
+    <path d="M0 160 C40 140 70 ${top+50} 100 ${top} C130 ${top+50} 160 140 200 160Z" fill="var(--m${i+2})"/>
+    <path d="M100 ${top} C118 ${top+30} 132 ${top+70} 150 120 C128 104 112 ${top+40} 100 ${top}Z" fill="#fff" opacity=".14"/>
+    ${cur?`<circle cx="100" cy="${top-16}" r="7" fill="var(--sun)"/>`:''}
+  </svg><h3>${o.y} · ${o.t}</h3><p>${o.d}</p></div>`}).join('');
+
+// letter lines fade in
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.paper p.l').forEach(p=>io.observe(p));
+
+// ---------- gallery ----------
+// Photos that live in the repo: put files in the photos/ folder and list them here.
+const PHOTOS=[
+  // {src:'photos/first-day.jpg', caption:'5 December 2024, the day we met'},
+];
+const strip=document.getElementById('strip'),fileIn=document.getElementById('file');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let db=null,local=[],urls=[];
+const openDB=()=>new Promise(res=>{try{const r=indexedDB.open('aya-moments',1);
+  r.onupgradeneeded=()=>r.result.createObjectStore('p',{keyPath:'id',autoIncrement:true});
+  r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
+const tx=(mode,fn)=>new Promise(res=>{if(!db)return res(null);const t=db.transaction('p',mode),st=t.objectStore('p');const r=fn(st);t.oncomplete=()=>res(r&&r.result);t.onerror=()=>res(null)});
+const loadLocal=async()=>{local=(await tx('readonly',st=>st.getAll()))||local};
+const render=()=>{
+  urls.forEach(u=>URL.revokeObjectURL(u));urls=[];
+  const items=[...PHOTOS.map(p=>({...p,repo:true})),...local.map(p=>{const u=URL.createObjectURL(p.blob);urls.push(u);return{src:u,caption:p.caption,id:p.id}})];
+  const rot=i=>['-1.6deg','1.2deg','-.6deg','1.8deg','-1.2deg'][i%5];
+  strip.innerHTML=items.map((p,i)=>`<figure class="frame" style="--r:${rot(i)}" data-i="${i}">
+    <img src="${esc(p.src)}" alt="${esc(p.caption||'Our photo')}" loading="lazy" tabindex="0">
+    <figcaption ${p.repo?'':`contenteditable="plaintext-only" data-id="${p.id}"`}>${esc(p.caption||'')}</figcaption>
+    ${p.repo?'':`<button class="del" type="button" data-del="${p.id}" aria-label="Remove photo">×</button>`}</figure>`).join('')+
+    `<button class="empty" type="button" id="emptyAdd"><span><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M2 46 L22 16 L32 30 L42 12 L62 46Z" fill="var(--m2)"/><circle cx="50" cy="8" r="5" fill="var(--sun)"/></svg>${items.length?'Add another moment':'Add our first photo'}</span></button>`;
+};
+const addFiles=async files=>{
+  for(const f of files){if(!f.type.startsWith('image/'))continue;
+    const rec={blob:f,caption:f.name.replace(/\.[^.]+$/,'').replace(/[-_]/g,' ')};
+    const id=await tx('readwrite',st=>st.add(rec));rec.id=id??Date.now()+Math.random();local.push(rec)}
+  render();strip.scrollTo({left:strip.scrollWidth,behavior:'smooth'});
+};
+document.getElementById('addBtn').addEventListener('click',()=>fileIn.click());
+fileIn.addEventListener('change',()=>{addFiles([...fileIn.files]);fileIn.value=''});
+strip.addEventListener('click',e=>{
+  if(e.target.closest('#emptyAdd'))return fileIn.click();
+  const d=e.target.closest('[data-del]');
+  if(d){const id=Number(d.dataset.del)||d.dataset.del;tx('readwrite',st=>st.delete(id));local=local.filter(p=>p.id!=id);return render()}
+  const img=e.target.closest('img');if(img)openLb(img);
+});
+strip.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='IMG')openLb(e.target);
+  if(e.key==='ArrowRight'&&e.target===strip)step(1);if(e.key==='ArrowLeft'&&e.target===strip)step(-1)});
+strip.addEventListener('focusout',e=>{const c=e.target.closest('figcaption[data-id]');if(!c)return;
+  const id=Number(c.dataset.id)||c.dataset.id,rec=local.find(p=>p.id==id);if(!rec)return;rec.caption=c.textContent.trim();tx('readwrite',st=>st.put(rec))});
+['dragover','dragenter'].forEach(ev=>strip.addEventListener(ev,e=>{e.preventDefault();strip.classList.add('drop')}));
+['dragleave','drop'].forEach(ev=>strip.addEventListener(ev,()=>strip.classList.remove('drop')));
+strip.addEventListener('drop',e=>{e.preventDefault();addFiles([...e.dataTransfer.files])});
+const step=dir=>{const f=strip.querySelector('.frame,.empty');const w=f?f.getBoundingClientRect().width+24:300;strip.scrollBy({left:dir*w,behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+const lb=document.getElementById('lb');
+const openLb=img=>{document.getElementById('lbImg').src=img.src;document.getElementById('lbCap').textContent=img.closest('figure').querySelector('figcaption').textContent;lb.showModal()};
+document.getElementById('lbClose').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+render();
+openDB().then(async d=>{db=d;await loadLocal();render()});
+
+// wishes
+const wishes=['May every year of yours be as gentle as the mountain at dawn.','May you always be loved the way you deserve — and I will try every day.','May the mountain stay green, and may I stay by its side.','May all your wishes come true, starting with the ones you haven’t said aloud.','Two birthdays together so far. Let’s keep counting.'];
+let w=0;
+document.getElementById('wishBtn').addEventListener('click',()=>{
+  document.getElementById('wish').textContent=wishes[w%wishes.length];w++;
+  document.getElementById('wishBtn').textContent='Another wish';
+});
+}
+</script>
+</body>
+</html>
