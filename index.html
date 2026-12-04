@@ -67,7 +67,6 @@ h2{font-size:clamp(30px,4.4vw,46px)}
 .paper p.l.in{opacity:1;transform:none}
 .paper .salute{font-size:24px;font-style:italic}
 .sign{text-align:right;font-style:italic;font-size:22px;margin-top:28px}
-.seal{display:block;margin:34px auto 0;width:58px;height:58px}
 
 /* gallery */
 .ghead{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between}
@@ -83,13 +82,6 @@ h2{font-size:clamp(30px,4.4vw,46px)}
 .frame img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px;cursor:zoom-in;background:var(--m1)}
 .frame figcaption{font-style:italic;font-size:18px;line-height:1.35;padding:10px 4px 8px;min-height:2.2em;outline:none}
 .frame figcaption[contenteditable]:focus{background:light-dark(#eef4ef,#22382f)}
-.del{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:50%;border:0;background:#0009;color:#fff;font-size:18px;cursor:pointer;opacity:0;transition:opacity .2s}
-.frame:hover .del,.del:focus-visible{opacity:1}
-@media(hover:none){.del{opacity:1}}
-.empty{flex:0 0 clamp(220px,28vw,300px);aspect-ratio:4/5.6;border:1.5px dashed var(--m2);border-radius:4px;display:grid;place-items:center;text-align:center;padding:20px;color:var(--soft);cursor:pointer;font:inherit;font-size:18px;background:transparent}
-.empty svg{width:64px;margin:0 auto 10px;display:block}
-.drop{outline:2px dashed var(--sun);outline-offset:8px;border-radius:8px}
-.gnote{font-size:14px;color:var(--soft);margin:0}
 dialog{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh}
 dialog::backdrop{background:#071410e6}
 dialog img{display:block;max-width:94vw;max-height:84vh;border-radius:3px}
@@ -111,9 +103,35 @@ dialog button{position:fixed;top:14px;right:14px;width:44px;height:44px;border-r
 .close p{max-width:46ch;margin:18px auto 0;color:#bcd3c6;font-size:19px}
 .btn{margin-top:30px;font:inherit;font-size:18px;min-height:48px;padding:10px 26px;border-radius:999px;border:1px solid #9cc2ad;background:transparent;color:#fff;cursor:pointer}
 .btn:hover{background:#ffffff14}.btn:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
-#wish{min-height:2em;margin-top:18px;font-style:italic;color:#f7d4c8;font-size:20px}
+#wish{min-height:2em;margin-top:18px;font-style:italic;color:#f7d4c8;font-size:21px;transition:opacity .6s}
+.cake{width:min(340px,78vw);height:auto;display:block;margin:34px auto 0;cursor:pointer;overflow:visible}
+.cake .bob{animation:bob 4s ease-in-out infinite;transform-origin:160px 270px}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .9s ease-in-out infinite alternate;transition:opacity .35s,transform .35s}
+.flame:nth-of-type(2){animation-duration:.7s}
+@keyframes flick{0%{transform:scale(1,1) rotate(-3deg)}50%{transform:scale(.88,1.12) rotate(2deg)}100%{transform:scale(1.05,.94) rotate(-1deg)}}
+.halo{animation:halo 1.6s ease-in-out infinite alternate;transition:opacity .35s}
+@keyframes halo{to{opacity:.35}}
+.smoke{opacity:0;fill:none;stroke:#cfe0d6;stroke-width:3;stroke-linecap:round}
+.blown .flame{opacity:0;transform:scale(.2,.2);animation:none}.blown .halo{opacity:0;animation:none}
+.blown .smoke{animation:smoke 2.4s ease-out forwards}
+@keyframes smoke{0%{opacity:0;transform:translateY(0)}20%{opacity:.8}100%{opacity:0;transform:translateY(-46px)}}
+.close .btn{margin-top:22px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+/* motion */
+.hero .copy>*{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
+.hero .copy>*:nth-child(2){animation-delay:.18s}.hero .copy>*:nth-child(3){animation-delay:.36s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+#sun{animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{50%{r:68}}
+.sprinkle{position:absolute;top:-20px;width:5px;height:14px;border-radius:3px;z-index:1;animation:fall linear infinite;opacity:.85}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.yr .pk{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.yr.in .pk{transform:none}.yr:nth-child(2) .pk{transition-delay:.2s}.yr:nth-child(3) .pk{transition-delay:.4s}
 footer{text-align:center;padding:26px;color:var(--soft);font-size:14px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.paper p.l{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.paper p.l,.reveal{opacity:1;transform:none}.yr .pk{transform:none}.sprinkle{display:none}}
 </style>
 </head>
 <body>
@@ -147,8 +165,8 @@ footer{text-align:center;padding:26px;color:var(--soft);font-size:14px}
 
 <section class="band">
   <div class="wrap date">
-    <div class="big">12.05<small>the same date, twice</small></div>
-    <div>
+    <div class="big reveal">12.05<small>the same date, twice</small></div>
+    <div class="reveal">
       <h2>On your birthday, I met you.</h2>
       <p>On 5 December 2024, the day you were celebrating the beginning of your own story, you walked into mine. Of all the days in the year, I met you on the one that was already yours. So now this date holds two things: the day you came into the world, and the day you came into my world.</p>
       <div class="count" id="count" aria-live="polite"></div>
@@ -167,43 +185,58 @@ footer{text-align:center;padding:26px;color:var(--soft);font-size:14px}
     <p class="l">Plants and trees are commonplace—they may be encountered but cannot be retained. Only the majestic green mountains offer comfort that takes root deep in my heart. From now on, year after year, I wish to remain by the side of these green mountains, sharing the changing scenes of dawn and dusk, quietly observing the passing of the seasons from morning to night, and pouring out all the tenderness and deep affection in my heart to you.</p>
     <p class="l">May the years stretch on, and may the green mountains remain as they are. My feelings for you will always burn as fiercely as they did at the beginning, never fading.</p>
     <p class="l sign">Yours, at the foot of the mountain</p>
-    <svg class="seal" viewBox="0 0 60 60" aria-hidden="true"><rect x="3" y="3" width="54" height="54" rx="6" fill="#c9503c"/><path d="M12 44 L24 26 L30 34 L37 22 L48 44Z" fill="#fbe9e3"/><circle cx="42" cy="17" r="4" fill="#fbe9e3"/></svg>
   </article>
 </section>
 
-<section class="band" id="moments">
+<section class="band" id="moments" hidden>
   <div class="wrap">
     <div class="ghead">
       <div>
         <h2>Scenes along the way</h2>
-        <p>Every place we've stood together. Tap a photo to see it large, tap a caption to rewrite it.</p>
+        <p>Every place we've stood together. Tap a photo to see it large.</p>
       </div>
       <div class="gbtns">
         <button class="pill" id="prev" type="button" aria-label="Previous photo">←</button>
         <button class="pill" id="next" type="button" aria-label="Next photo">→</button>
-        <button class="pill solid" id="addBtn" type="button">Add photos</button>
       </div>
     </div>
-    <input type="file" id="file" accept="image/*" multiple hidden>
     <div class="strip" id="strip" tabindex="0" aria-label="Photo gallery"></div>
-    <p class="gnote">You can also drop photos onto this row. Photos added here are kept in this browser only.</p>
   </div>
 </section>
 <dialog id="lb"><button type="button" id="lbClose" aria-label="Close">×</button><img id="lbImg" alt=""><p id="lbCap"></p></dialog>
 
 <section class="band">
   <div class="wrap">
-    <h2>Year after year, by the mountain</h2>
+    <h2 class="reveal">Year after year, by the mountain</h2>
     <div class="years" id="years"></div>
   </div>
 </section>
 
 <section class="band close">
-  <h2>Happy birthday, my green mountain.</h2>
+  <h2 class="reveal">Happy birthday, my green mountain.</h2>
   <p>May the years stretch on, and may the mountain remain as it is. I'll be here for every dawn and every dusk.</p>
-  <button class="btn" id="wishBtn" type="button">Make a birthday wish</button>
+  <svg class="cake" id="cake" viewBox="0 0 320 300" role="img" aria-label="A birthday cake with two candles">
+    <ellipse cx="160" cy="276" rx="150" ry="16" fill="#0c241d"/>
+    <g class="bob">
+      <ellipse cx="160" cy="262" rx="138" ry="16" fill="#e9f1ec"/>
+      <rect x="52" y="178" width="216" height="82" rx="14" fill="#fbe9e3"/>
+      <path d="M58 226 L92 200 L112 216 L140 190 L176 222 L200 204 L232 224 L262 210 V246 Q262 258 250 258 H70 Q58 258 58 246Z" fill="#86ad99"/>
+      <path d="M140 190 L176 222 L162 222 Z" fill="#fff" opacity=".25"/>
+      <path d="M52 192 Q52 178 66 178 H254 Q268 178 268 192 V196 Q258 210 248 196 Q236 214 224 196 Q210 212 196 196 Q182 216 168 196 Q154 212 140 196 Q126 214 112 196 Q98 210 86 196 Q74 214 62 196 Q56 206 52 198Z" fill="#f4a28a"/>
+      <rect x="92" y="118" width="136" height="64" rx="12" fill="#b9d1c2"/>
+      <path d="M92 130 Q92 118 104 118 H216 Q228 118 228 130 V134 Q220 146 210 134 Q200 150 188 134 Q176 148 164 134 Q152 150 140 134 Q128 146 116 134 Q106 148 96 134Z" fill="#fbe9e3"/>
+      <g id="spr"></g>
+      <rect x="138" y="76" width="10" height="44" rx="3" fill="#fbe9e3"/><rect x="138" y="84" width="10" height="5" fill="#f4a28a"/><rect x="138" y="98" width="10" height="5" fill="#f4a28a"/>
+      <rect x="172" y="76" width="10" height="44" rx="3" fill="#fbe9e3"/><rect x="172" y="84" width="10" height="5" fill="#86ad99"/><rect x="172" y="98" width="10" height="5" fill="#86ad99"/>
+      <circle class="halo" cx="143" cy="62" r="16" fill="#ffd9a8" opacity=".55"/><circle class="halo" cx="177" cy="62" r="16" fill="#ffd9a8" opacity=".55"/>
+      <g><path class="flame" d="M143 50 C150 60 150 70 143 74 C136 70 136 60 143 50Z" fill="#ffc46b"/><path class="flame" d="M177 50 C184 60 184 70 177 74 C170 70 170 60 177 50Z" fill="#ffc46b"/></g>
+      <path class="smoke" d="M143 72 q-6 -10 0 -20 q6 -10 0 -20"/><path class="smoke" d="M177 72 q6 -10 0 -20 q-6 -10 0 -20"/>
+    </g>
+  </svg>
+  <button class="btn" id="wishBtn" type="button">Blow out the candles</button>
   <p id="wish" aria-live="polite"></p>
 </section>
+<canvas id="fx" aria-hidden="true"></canvas>
 <footer>5 December 2024, where it began &nbsp;·&nbsp; year after year, may the mountain remain</footer>
 
 <script>
@@ -240,76 +273,77 @@ const yrs=[
 document.getElementById('years').innerHTML=yrs.map((o,i)=>{
   const top=150-110*o.h,cur=o.y===now.getFullYear();
   return `<div class="yr${cur?' now':''}"><svg viewBox="0 0 200 160" aria-hidden="true">
-    <path d="M0 160 C40 140 70 ${top+50} 100 ${top} C130 ${top+50} 160 140 200 160Z" fill="var(--m${i+2})"/>
+    <g class="pk"><path d="M0 160 C40 140 70 ${top+50} 100 ${top} C130 ${top+50} 160 140 200 160Z" fill="var(--m${i+2})"/>
     <path d="M100 ${top} C118 ${top+30} 132 ${top+70} 150 120 C128 104 112 ${top+40} 100 ${top}Z" fill="#fff" opacity=".14"/>
-    ${cur?`<circle cx="100" cy="${top-16}" r="7" fill="var(--sun)"/>`:''}
+    ${cur?`<circle cx="100" cy="${top-16}" r="7" fill="var(--sun)"/>`:''}</g>
   </svg><h3>${o.y} · ${o.t}</h3><p>${o.d}</p></div>`}).join('');
 
 // letter lines fade in
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
-document.querySelectorAll('.paper p.l').forEach(p=>io.observe(p));
+document.querySelectorAll('.paper p.l,.reveal,.yr').forEach(p=>io.observe(p));
 
 // ---------- gallery ----------
 // Photos that live in the repo: put files in the photos/ folder and list them here.
 const PHOTOS=[
   // {src:'photos/first-day.jpg', caption:'5 December 2024, the day we met'},
 ];
-const strip=document.getElementById('strip'),fileIn=document.getElementById('file');
+const strip=document.getElementById('strip');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let db=null,local=[],urls=[];
-const openDB=()=>new Promise(res=>{try{const r=indexedDB.open('aya-moments',1);
-  r.onupgradeneeded=()=>r.result.createObjectStore('p',{keyPath:'id',autoIncrement:true});
-  r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
-const tx=(mode,fn)=>new Promise(res=>{if(!db)return res(null);const t=db.transaction('p',mode),st=t.objectStore('p');const r=fn(st);t.oncomplete=()=>res(r&&r.result);t.onerror=()=>res(null)});
-const loadLocal=async()=>{local=(await tx('readonly',st=>st.getAll()))||local};
-const render=()=>{
-  urls.forEach(u=>URL.revokeObjectURL(u));urls=[];
-  const items=[...PHOTOS.map(p=>({...p,repo:true})),...local.map(p=>{const u=URL.createObjectURL(p.blob);urls.push(u);return{src:u,caption:p.caption,id:p.id}})];
+if(PHOTOS.length){
+  document.getElementById('moments').hidden=false;
   const rot=i=>['-1.6deg','1.2deg','-.6deg','1.8deg','-1.2deg'][i%5];
-  strip.innerHTML=items.map((p,i)=>`<figure class="frame" style="--r:${rot(i)}" data-i="${i}">
+  strip.innerHTML=PHOTOS.map((p,i)=>`<figure class="frame" style="--r:${rot(i)}">
     <img src="${esc(p.src)}" alt="${esc(p.caption||'Our photo')}" loading="lazy" tabindex="0">
-    <figcaption ${p.repo?'':`contenteditable="plaintext-only" data-id="${p.id}"`}>${esc(p.caption||'')}</figcaption>
-    ${p.repo?'':`<button class="del" type="button" data-del="${p.id}" aria-label="Remove photo">×</button>`}</figure>`).join('')+
-    `<button class="empty" type="button" id="emptyAdd"><span><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M2 46 L22 16 L32 30 L42 12 L62 46Z" fill="var(--m2)"/><circle cx="50" cy="8" r="5" fill="var(--sun)"/></svg>${items.length?'Add another moment':'Add our first photo'}</span></button>`;
-};
-const addFiles=async files=>{
-  for(const f of files){if(!f.type.startsWith('image/'))continue;
-    const rec={blob:f,caption:f.name.replace(/\.[^.]+$/,'').replace(/[-_]/g,' ')};
-    const id=await tx('readwrite',st=>st.add(rec));rec.id=id??Date.now()+Math.random();local.push(rec)}
-  render();strip.scrollTo({left:strip.scrollWidth,behavior:'smooth'});
-};
-document.getElementById('addBtn').addEventListener('click',()=>fileIn.click());
-fileIn.addEventListener('change',()=>{addFiles([...fileIn.files]);fileIn.value=''});
-strip.addEventListener('click',e=>{
-  if(e.target.closest('#emptyAdd'))return fileIn.click();
-  const d=e.target.closest('[data-del]');
-  if(d){const id=Number(d.dataset.del)||d.dataset.del;tx('readwrite',st=>st.delete(id));local=local.filter(p=>p.id!=id);return render()}
-  const img=e.target.closest('img');if(img)openLb(img);
-});
-strip.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='IMG')openLb(e.target);
-  if(e.key==='ArrowRight'&&e.target===strip)step(1);if(e.key==='ArrowLeft'&&e.target===strip)step(-1)});
-strip.addEventListener('focusout',e=>{const c=e.target.closest('figcaption[data-id]');if(!c)return;
-  const id=Number(c.dataset.id)||c.dataset.id,rec=local.find(p=>p.id==id);if(!rec)return;rec.caption=c.textContent.trim();tx('readwrite',st=>st.put(rec))});
-['dragover','dragenter'].forEach(ev=>strip.addEventListener(ev,e=>{e.preventDefault();strip.classList.add('drop')}));
-['dragleave','drop'].forEach(ev=>strip.addEventListener(ev,()=>strip.classList.remove('drop')));
-strip.addEventListener('drop',e=>{e.preventDefault();addFiles([...e.dataTransfer.files])});
-const step=dir=>{const f=strip.querySelector('.frame,.empty');const w=f?f.getBoundingClientRect().width+24:300;strip.scrollBy({left:dir*w,behavior:'smooth'})};
-document.getElementById('prev').addEventListener('click',()=>step(-1));
-document.getElementById('next').addEventListener('click',()=>step(1));
+    <figcaption>${esc(p.caption||'')}</figcaption></figure>`).join('');
+}
 const lb=document.getElementById('lb');
 const openLb=img=>{document.getElementById('lbImg').src=img.src;document.getElementById('lbCap').textContent=img.closest('figure').querySelector('figcaption').textContent;lb.showModal()};
+strip.addEventListener('click',e=>{const img=e.target.closest('img');if(img)openLb(img)});
+strip.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='IMG')openLb(e.target);
+  if(e.key==='ArrowRight'&&e.target===strip)step(1);if(e.key==='ArrowLeft'&&e.target===strip)step(-1)});
+const step=dir=>{const f=strip.querySelector('.frame');const w=f?f.getBoundingClientRect().width+24:300;strip.scrollBy({left:dir*w,behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
 document.getElementById('lbClose').addEventListener('click',()=>lb.close());
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
-render();
-openDB().then(async d=>{db=d;await loadLocal();render()});
 
-// wishes
+// ---------- confetti ----------
+const fx=document.getElementById('fx'),cx=fx.getContext('2d');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let parts=[],raf=0;
+const size=()=>{const d=devicePixelRatio||1;fx.width=innerWidth*d;fx.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0)};
+size();addEventListener('resize',size);
+const COLS=['#f4a28a','#ffc46b','#fbe9e3','#86ad99','#b9d1c2','#e8789a'];
+const loop=()=>{cx.clearRect(0,0,innerWidth,innerHeight);
+  parts=parts.filter(p=>p.life>0&&p.y<innerHeight+40);
+  for(const p of parts){p.vy+=.18;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;p.life--;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.globalAlpha=Math.min(1,p.life/40);cx.fillStyle=p.c;
+    if(p.round){cx.beginPath();cx.arc(0,0,p.w/2,0,7);cx.fill()}else cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()}
+  raf=parts.length?requestAnimationFrame(loop):0};
+const burst=(x,y,n=120,spread=1)=>{if(calm)return;
+  for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*Math.PI*spread,v=6+Math.random()*9;
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,a:Math.random()*6,va:(Math.random()-.5)*.3,w:5+Math.random()*6,h:8+Math.random()*8,c:COLS[i%COLS.length],round:Math.random()<.3,life:160+Math.random()*80})}
+  if(!raf)raf=requestAnimationFrame(loop)};
+// welcome burst
+setTimeout(()=>{burst(innerWidth*.2,innerHeight*.55,70,.8);burst(innerWidth*.8,innerHeight*.55,70,.8)},700);
+
+// gentle sprinkles drifting down the hero
+if(!calm){let h='';for(let i=0;i<22;i++){h+=`<i class="sprinkle" style="left:${(i*37)%100}%;background:${COLS[i%COLS.length]};animation-duration:${9+(i*7)%10}s;animation-delay:-${(i*13)%17}s"></i>`}
+  hero.insertAdjacentHTML('beforeend',h)}
+
+// ---------- cake ----------
+const cake=document.getElementById('cake'),btn=document.getElementById('wishBtn'),wishEl=document.getElementById('wish');
+document.getElementById('spr').innerHTML=Array.from({length:26},(_,i)=>{const x=100+(i*41)%120,y=142+(i*17)%32,c=COLS[i%COLS.length];
+  return `<rect x="${x}" y="${y}" width="3" height="8" rx="1.5" fill="${c}" transform="rotate(${(i*47)%180} ${x+1.5} ${y+4})"/>`}).join('');
 const wishes=['May every year of yours be as gentle as the mountain at dawn.','May you always be loved the way you deserve — and I will try every day.','May the mountain stay green, and may I stay by its side.','May all your wishes come true, starting with the ones you haven’t said aloud.','Two birthdays together so far. Let’s keep counting.'];
-let w=0;
-document.getElementById('wishBtn').addEventListener('click',()=>{
-  document.getElementById('wish').textContent=wishes[w%wishes.length];w++;
-  document.getElementById('wishBtn').textContent='Another wish';
-});
+let w=0,blown=false;
+const blow=()=>{
+  blown=!blown;cake.classList.toggle('blown',blown);
+  if(blown){const r=cake.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.2,180,1.2);
+    wishEl.textContent=wishes[w%wishes.length];w++;btn.textContent='Light them again'}
+  else{btn.textContent='Blow out the candles';wishEl.textContent='Close your eyes, make a wish…'}
+};
+btn.addEventListener('click',blow);cake.addEventListener('click',blow);
 }
 </script>
 </body>
