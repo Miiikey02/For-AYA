@@ -1,0 +1,14 @@
+/* The two of us: motion and outlines, used wherever the characters are inlined */
+.us .o{stroke:#2a1f24;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+.us .n{fill:none}
+.us .eye,.us .head,.us .tail,.us .heart{transform-box:fill-box}
+.us .eye{transform-origin:50% 50%;animation:us-blink 4.6s infinite}
+.us .her .eye{animation-delay:-1.7s}
+@keyframes us-blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+.us .head{transform-origin:50% 95%;animation:us-tilt 3.6s ease-in-out infinite alternate}
+.us .her .head{transform-origin:38% 95%;animation-direction:alternate-reverse}
+@keyframes us-tilt{from{transform:rotate(-1.5deg)}to{transform:rotate(3deg)}}
+.us .tail{transform-origin:10% 15%;animation:us-swing 1.8s ease-in-out infinite alternate}
+@keyframes us-swing{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+.us .heart{transform-origin:50% 50%;animation:us-beat 1.4s ease-in-out infinite}
+@keyframes us-beat{50%{transform:scale(1.16)}}

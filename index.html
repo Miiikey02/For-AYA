@@ -116,7 +116,15 @@ dialog button{position:fixed;top:14px;right:14px;width:44px;height:44px;border-r
 .btn{margin-top:30px;font:inherit;font-size:18px;min-height:48px;padding:10px 26px;border-radius:999px;border:1px solid #9cc2ad;background:transparent;color:#fff;cursor:pointer}
 .btn:hover{background:#ffffff14}.btn:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
 #wish{min-height:2em;margin-top:18px;font-style:italic;color:#f7d4c8;font-size:21px;transition:opacity .6s}
-.cake{width:min(340px,78vw);height:auto;display:block;margin:34px auto 0;cursor:pointer;overflow:visible}
+.party{display:flex;justify-content:center;align-items:flex-end;max-width:760px;margin:44px auto 0}
+.party .us{height:auto;overflow:visible;flex:none}
+.party .pl{width:24%}.party .pr{width:27.8%}
+.party .hop{transform-box:fill-box;transform-origin:50% 100%}
+.party.cheer .hop{animation:hop .55s cubic-bezier(.3,0,.5,1) 5}
+.party.cheer .pr .hop{animation-delay:.14s}
+@keyframes hop{0%,100%{transform:scale(1.05,.94)}20%{transform:none}55%{transform:translateY(-46px) scale(.97,1.04)}85%{transform:none}}
+@media(max-width:600px){.party{margin-inline:-14px}.party .pl{width:28%}.party .pr{width:32.4%}}
+.cake{flex:0 1 340px;height:auto;display:block;margin:0 -8px;cursor:pointer;overflow:visible}
 .cake .bob{animation:bob 4s ease-in-out infinite;transform-origin:160px 270px}
 @keyframes bob{50%{transform:translateY(-6px)}}
 .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .9s ease-in-out infinite alternate;transition:opacity .35s,transform .35s}
@@ -157,6 +165,7 @@ footer{text-align:center;padding:26px;color:var(--soft);font-size:14px}
 @keyframes sweep{from{transform:rotate(-8deg)}to{transform:rotate(14deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.paper p.l,.reveal{opacity:1;transform:none}.yr .pk{transform:none}.sprinkle{display:none}}
 </style>
+<link rel="stylesheet" href="shared/us.css">
 </head>
 <body>
 
@@ -249,6 +258,32 @@ footer{text-align:center;padding:26px;color:var(--soft);font-size:14px}
 <section class="band close">
   <h2 class="reveal">Happy birthday, my green mountain.</h2>
   <p>May the years stretch on, and may the mountain remain as it is. I'll be here for every dawn and every dusk.</p>
+  <div class="party" id="party">
+    <svg class="us pl" viewBox="128 44 204 394" role="img" aria-label="Me, as a cartoon"><ellipse cx="220" cy="426" rx="74" ry="9" fill="#0c241d"/><g class="hop"><g class="him">
+  <path class="o" d="M172 344 H268 L265 412 H226 L220 372 L214 412 H175Z" fill="#2b2b33"/>
+  <path class="o" d="M168 424 C166 410 178 406 192 406 C208 406 216 412 216 424Z M224 424 C224 412 232 406 248 406 C262 406 274 410 272 424Z" fill="#f7f3ee"/>
+  <path class="o" d="M178 246 Q220 232 262 246 C274 272 276 322 274 354 H166 C164 322 166 272 178 246Z" fill="#26334f"/>
+  <path d="M168 290 Q220 302 272 290 V299 Q220 311 168 299Z" fill="#d23b43"/><path class="n" d="M168 288 Q220 300 272 288 M168 301 Q220 313 272 301" stroke="#f7f3ee" stroke-width="2"/>
+  <path class="o n" d="M220 262 V354"/>
+  <path class="n" d="M176 264 C158 286 152 308 156 332" stroke="#2a1f24" stroke-width="31" stroke-linecap="round"/><path class="n" d="M176 264 C158 286 152 308 156 332" stroke="#26334f" stroke-width="24" stroke-linecap="round"/>
+  <path class="n" d="M166 268 C150 288 144 308 147 332" stroke="#d23b43" stroke-width="4"/>
+  <circle class="o" cx="157" cy="350" r="11" fill="#f3cba8"/>
+  <path class="n" d="M264 264 C284 284 296 304 306 322" stroke="#2a1f24" stroke-width="31" stroke-linecap="round"/><path class="n" d="M264 264 C284 284 296 304 306 322" stroke="#26334f" stroke-width="24" stroke-linecap="round"/><path class="n" d="M274 260 C294 282 305 300 314 316" stroke="#d23b43" stroke-width="4"/>
+  <circle class="o" cx="314" cy="338" r="11" fill="#f3cba8"/>
+  <g class="head">
+    <path class="o" d="M192 240 C190 254 204 264 220 264 C236 264 250 254 248 240Z" fill="#26334f"/>
+    <circle class="o" cx="151" cy="184" r="12" fill="#f3cba8"/><circle class="o" cx="289" cy="184" r="12" fill="#f3cba8"/>
+    <path class="o" d="M152 160 C152 100 288 100 288 160 C292 216 256 244 220 244 C184 244 148 216 152 160Z" fill="#f8d6b6"/>
+    <g fill="#f08f80" opacity=".45"><ellipse cx="174" cy="208" rx="12" ry="7"/><ellipse cx="266" cy="208" rx="12" ry="7"/></g>
+    <g class="eye"><ellipse cx="194" cy="188" rx="7" ry="10" fill="#2a1f24"/><circle cx="196.500" cy="184" r="2.600" fill="#fff"/></g>
+    <g class="eye"><ellipse cx="246" cy="188" rx="7" ry="10" fill="#2a1f24"/><circle cx="248.500" cy="184" r="2.600" fill="#fff"/></g>
+    <path class="n" d="M183 170 Q193 164 204 168 M236 168 Q247 164 257 170" stroke="#2a1f24" stroke-width="4" stroke-linecap="round"/>
+    <path class="n" d="M218 201 Q221 204 224 201" stroke="#c98d6c" stroke-width="3" stroke-linecap="round"/>
+    <path class="o" d="M205 214 Q220 220 235 214 Q232 230 220 230 Q208 230 205 214Z" fill="#a63d47"/>
+    <path class="o" d="M141 176 C124 88 172 54 222 54 C276 54 316 88 299 176 C297 184 288 182 287 168 C286 154 283 144 276 134 C274 146 268 153 256 157 C259 150 259 143 256 136 C247 149 231 157 212 158 C218 151 220 144 220 137 C208 150 192 157 172 157 C177 150 178 144 177 137 C164 145 156 156 153 168 C152 182 143 184 141 176Z" fill="#231d22"/>
+    <path class="n" d="M176 92 C190 78 210 72 232 74" stroke="#5b5058" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</g></g></svg>
   <svg class="cake" id="cake" viewBox="0 0 320 300" role="img" aria-label="A birthday cake with two candles">
     <ellipse cx="160" cy="276" rx="150" ry="16" fill="#0c241d"/>
     <g class="bob">
@@ -267,6 +302,38 @@ footer{text-align:center;padding:26px;color:var(--soft);font-size:14px}
       <path class="smoke" d="M143 72 q-6 -10 0 -20 q6 -10 0 -20"/><path class="smoke" d="M177 72 q6 -10 0 -20 q-6 -10 0 -20"/>
     </g>
   </svg>
+    <svg class="us pr" viewBox="312 44 236 394" role="img" aria-label="You, as a cartoon"><ellipse cx="412" cy="426" rx="74" ry="9" fill="#0c241d"/><g class="hop"><g class="her">
+  <path class="o" d="M378 376 H407 L405 412 H383Z M417 376 H446 L441 412 H419Z" fill="#453d44"/>
+  <path class="o" d="M374 424 C372 411 382 407 393 407 C405 407 410 413 410 424Z M414 424 C414 413 419 407 431 407 C442 407 452 411 450 424Z" fill="#2b2b33"/>
+  <path class="o" d="M364 340 H460 L476 386 Q412 398 348 386Z" fill="#2b2b33"/>
+  <path class="n" d="M390 350 L384 388 M434 350 L440 388" stroke="#4a4650" stroke-width="3"/>
+  <path class="o" d="M374 268 Q412 256 450 268 C460 292 462 324 460 352 H364 C362 324 364 292 374 268Z" fill="#8c2a43"/>
+  <path class="o n" d="M412 280 V352"/>
+  <path class="n" d="M450 284 C466 304 472 322 468 340" stroke="#2a1f24" stroke-width="29" stroke-linecap="round"/><path class="n" d="M450 284 C466 304 472 322 468 340" stroke="#8c2a43" stroke-width="22" stroke-linecap="round"/>
+  <path class="n" d="M454 276 C472 299 479 320 476 342 M448 280 C464 302 471 321 468 344" stroke="#f7f3ee" stroke-width="3"/>
+  <circle class="o" cx="467" cy="357" r="10" fill="#fbe3d3"/>
+  <!-- joined hands -->
+  <path class="n" d="M376 284 C362 304 348 316 334 326" stroke="#2a1f24" stroke-width="29" stroke-linecap="round"/><path class="n" d="M376 284 C362 304 348 316 334 326" stroke="#8c2a43" stroke-width="22" stroke-linecap="round"/><path class="n" d="M370 278 C356 298 342 310 330 319" stroke="#f7f3ee" stroke-width="3"/>
+  <circle class="o" cx="326" cy="339" r="10" fill="#fbe3d3"/>
+  <g class="head">
+    <g class="tail"><path class="o" d="M466 112 C492 78 534 96 530 152 C528 192 540 222 516 264 C514 248 508 244 504 232 C503 242 500 246 496 250 C484 214 500 160 468 132Z" fill="#1f1a22"/><path class="n" d="M498 112 C514 128 514 160 511 190" stroke="#574c59" stroke-width="5" stroke-linecap="round"/></g>
+    <circle class="o" cx="347" cy="212" r="11" fill="#fbe3d3"/><circle class="o" cx="477" cy="212" r="11" fill="#fbe3d3"/>
+    <path class="o" d="M386 256 C384 272 398 282 412 282 C426 282 440 272 438 256Z" fill="#8c2a43"/>
+    <path class="o" d="M348 180 C348 96 476 96 476 180 C480 234 446 262 412 262 C378 262 344 234 348 180Z" fill="#fde9dc"/>
+    <g fill="#ef8a8d" opacity=".45"><ellipse cx="368" cy="231" rx="11" ry="6.500"/><ellipse cx="456" cy="231" rx="11" ry="6.500"/></g>
+    <g class="eye"><ellipse cx="386" cy="208" rx="7" ry="9.500" fill="#2a1f24"/><circle cx="388.500" cy="204" r="2.600" fill="#fff"/><path class="n" d="M395 202 Q385 194 376 203 Q372 203 369 199" stroke="#2a1f24" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g class="eye"><ellipse cx="438" cy="208" rx="7" ry="9.500" fill="#2a1f24"/><circle cx="440.500" cy="204" r="2.600" fill="#fff"/><path class="n" d="M429 202 Q439 194 448 203 Q452 203 455 199" stroke="#2a1f24" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <path class="n" d="M373 182 Q384 174 397 179 M427 179 Q440 174 451 182" stroke="#2a1f24" stroke-width="3.500" stroke-linecap="round"/>
+    <g fill="#fff" fill-opacity=".04" stroke="#17141a" stroke-width="4.500"><rect x="362" y="191" width="44" height="32" rx="9"/><rect x="418" y="191" width="44" height="32" rx="9"/><path class="n" d="M406 203 Q412 199 418 203 M362 201 L350 198 M462 201 L474 198"/></g>
+    <path class="n" d="M410 225 Q412 228 415 225" stroke="#d79c86" stroke-width="3" stroke-linecap="round"/>
+    <path d="M400 238 Q406 233 412 236 Q418 233 424 238 Q419 248 412 248 Q405 248 400 238Z" fill="#c4283f"/><path class="n" d="M400 238 Q412 242 424 238" stroke="#8a1830" stroke-width="2" stroke-linecap="round"/>
+    <path class="o" d="M337 200 C324 106 368 74 412 74 C456 74 500 106 487 200 C485 207 479 206 478 199 C480 214 477 226 471 236 C471 210 470 184 460 168 C438 162 418 148 408 128 C398 148 380 162 364 168 C354 184 353 210 353 236 C347 226 344 214 346 199 C345 206 339 207 337 200Z" fill="#1f1a22"/>
+    <ellipse class="o" cx="480" cy="118" rx="8" ry="14" transform="rotate(-28 480 118)" fill="#c4283f"/>
+    <path class="n" d="M362 128 C370 110 382 100 396 95 M430 96 C444 101 456 112 463 128" stroke="#574c59" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="345" cy="227" r="4" fill="#f4e3b0"/><circle cx="479" cy="227" r="4" fill="#f4e3b0"/>
+  </g>
+</g></g></svg>
+  </div>
   <button class="btn" id="wishBtn" type="button">Blow out the candles</button>
   <p id="wish" aria-live="polite"></p>
 </section>
@@ -458,7 +525,7 @@ document.getElementById('spr').innerHTML=Array.from({length:26},(_,i)=>{const x=
 const wishes=['May every year of yours be as gentle as the mountain at dawn.','May you always be loved the way you deserve — and I will try every day.','May the mountain stay green, and may I stay by its side.','May all your wishes come true, starting with the ones you haven’t said aloud.','Two birthdays together so far. Let’s keep counting.'];
 let w=0,blown=false;
 const blow=()=>{
-  blown=!blown;cake.classList.toggle('blown',blown);
+  blown=!blown;cake.classList.toggle('blown',blown);document.getElementById('party').classList.toggle('cheer',blown);
   if(blown){const r=cake.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.2,180,1.2);
     wishEl.textContent=wishes[w%wishes.length];w++;btn.textContent='Light them again'}
   else{btn.textContent='Blow out the candles';wishEl.textContent='Close your eyes, make a wish…'}
