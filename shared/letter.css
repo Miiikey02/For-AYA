@@ -1,0 +1,20 @@
+/* Shared by every holiday page: base type, back link, letter, language switch */
+:root{--sun:#f4a28a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0f2a24;color:#f3ede2;font:17px/1.75 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
+h1{font-weight:600;line-height:1.08;margin:0}
+.home{color:inherit;text-decoration:none;font-size:18px;font-style:italic;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px}
+.home:hover{background:#ffffff1a}.home:focus-visible{outline:2px solid var(--sun)}
+.home.top{position:absolute;z-index:3;top:12px;left:12px}
+.end{text-align:center;padding:0 18px 56px}
+.letter{max-width:680px;margin:0 auto;padding:clamp(24px,4vw,44px) max(6vw,18px) clamp(64px,8vw,110px)}
+.letter [lang=zh-CN]{font-family:"Songti SC","Noto Serif SC","Noto Serif CJK SC",STSong,SimSun,serif}
+.nl{font-size:clamp(18px,2vw,20px);line-height:2;margin:0 0 1.2em;opacity:0;transform:translateY(16px);filter:blur(5px);transition:opacity 1.2s,transform 1.2s,filter 1.2s}
+.nl.in{opacity:1;transform:none;filter:none}
+[lang=en]>.nl{font-size:clamp(19px,2.1vw,22px);line-height:1.75}
+.nl.hi{font-size:clamp(23px,3.2vw,31px)!important;line-height:1.6!important;color:#ffd9a8;margin:1.5em 0;text-wrap:balance}
+.lang{display:flex;gap:8px;justify-content:center;margin-bottom:36px}
+.lang button{font:inherit;font-size:17px;min-height:44px;padding:6px 20px;border-radius:999px;border:1px solid #6f9486;background:transparent;color:#f3ede2;cursor:pointer}
+.lang button[aria-pressed=true]{background:#ffd9a8;border-color:#ffd9a8;color:#13283a}
+.lang button:focus-visible{outline:2px solid var(--sun);outline-offset:-3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.nl{opacity:1;transform:none;filter:none}}
